@@ -63,3 +63,18 @@ def edit(request, artist_id):
         'form' : form,
         'artist' : artist,
     })
+
+def delete(request, artist_id):
+        artist = get_object_or_404(Artist, id = artist_id)
+
+        if request.method =="POST":
+            method = request.POST.get('_method', '').upper()
+
+            if method == 'DELETE':
+                artist.delete()
+
+                return redirect('catalogue:artist-index')
+
+        return render(request, 'artist/show.html', {
+            'artist' : artist,
+        })
