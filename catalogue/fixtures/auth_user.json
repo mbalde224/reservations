@@ -1,0 +1,60 @@
+[
+{
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$joNi9IVSQBr6pEzwVjRIN2$ymqkRIOH4vab35GGNwvK165aM1V0A+EXXpHxGr8psuI=",
+        "last_login": "2026-12-02T20:55:15.858Z",
+        "is_superuser": true,
+        "username": "madiou",
+        "first_name": "",
+        "last_name": "",
+        "email": "mamadoumadioub@gmail.com",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2026-12-02T20:54:45.247Z",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$riRN6daqmv5MPUaru2dsgY$LQLI5xP3ubvtvXlNHhcNd/jG08uRQuiPpZf/da3w4tE=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "Anna",
+        "first_name": "LYSE",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-12-02T21:00:02Z",
+        "groups": [
+            1
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "auth.user",
+    "pk": 3,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$ism55J4st5K6JeOmHyhrxs$qVwiI70oAtbV/yEXBDsfkSAhOCO/gQTJ700GcNpRAn8=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "Bob",
+        "first_name": "Sull",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-12-02T21:02:48Z",
+        "groups": [
+            2
+        ],
+        "user_permissions": []
+    }
+}
+]
