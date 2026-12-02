@@ -32,8 +32,11 @@ def create(request):
     if request.method == 'POST':
         if form.is_valid():
             form.save()
+            messages.add_message(request, messages.SUCCESS, "Nouvel artiste créé avec succès.")
 
             return redirect('catalogue:artist-index')
+        else:
+            messages.add_message(request, messages.ERROR, "Échec de l'ajout d'un nouvel artiste !")
 
     return render(request, 'artist/create.html', {
         'form' : form,
@@ -53,11 +56,15 @@ def edit(request, artist_id):
             # save the data from the form and
             # redirect to detail_view
             if form.is_valid():
+
                 form.save()
+                messages.success(request, "Artiste modifié avec succès.")
 
                 return render(request, "artist/show.html", {
-                    'artist' : artist,
+                   'artist' : artist,
                 })
+            else:
+                messages.error(request, "Échec de la modification de l'artiste !")
 
     return render(request, 'artist/edit.html', {
         'form' : form,
@@ -65,16 +72,19 @@ def edit(request, artist_id):
     })
 
 def delete(request, artist_id):
-        artist = get_object_or_404(Artist, id = artist_id)
+    artist = get_object_or_404(Artist, id = artist_id)
 
-        if request.method =="POST":
-            method = request.POST.get('_method', '').upper()
+    if request.method =="POST":
+        method = request.POST.get('_method', '').upper()
 
-            if method == 'DELETE':
-                artist.delete()
+        if method == 'DELETE':
+            artist.delete()
+            messages.success(request, "Artiste supprimé avec succès.")
 
-                return redirect('catalogue:artist-index')
+            return redirect('catalogue:artist-index')
 
-        return render(request, 'artist/show.html', {
-            'artist' : artist,
-        })
+    messages.error(request, "Échec de la suppression de l'artiste !")
+
+    return render(request, 'artist/show.html', {
+        'artist' : artist,
+    })
