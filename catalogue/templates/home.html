@@ -1,0 +1,20 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+    <h2>Projet Réservations - Accueil</h2>
+{% endblock %}
+
+Ajoutons ensuite une route vers le template home.html dans le fichier URLConf.
+reservations/urls.py
+#...
+from django.views.generic.base import TemplateView
+
+urlpatterns = [
+    path('', TemplateView.as_view(template_name='home.html'), name='home'),
+    path('accounts/', include('django.contrib.auth.urls')),
+    path('catalogue/', include('catalogue.urls')),
+#...
+]
+#...
