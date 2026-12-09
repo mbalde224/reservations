@@ -7,6 +7,19 @@
 <body>
 <div class="container">
     <header>
+      <!-- … -->
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Se déconnecter</button>
+            </form>
+            {% else %}
+            <p>Vous n'êtes pas connecté.</p>
+            <p><a href="{% url 'login' %}">Se connecter</a></p>
+            <p><a href="{% url 'accounts:user-signup' %}">S'inscrire</a></p>
+            {% endif %}
+        </div>
+<!-- … -->
+
         <div style="float:right">
             {% if request.user.is_authenticated %}
             <p>Bonjour {{ request.user.username }}!</p>

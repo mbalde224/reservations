@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'catalogue',
+    'accounts',
 ]
 LOGIN_URL = '/accounts/login'
 LOGIN_REDIRECT_URL = 'home'
