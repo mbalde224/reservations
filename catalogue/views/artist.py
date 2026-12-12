@@ -1,9 +1,10 @@
 from django.shortcuts import render, redirect
 from django.http import Http404
-
+from django.contrib import messages
 from catalogue.models import Artist
 from catalogue.forms import ArtistForm
 from django.conf import settings
+from django.contrib.auth.decorators import login_required
 def index(request):
     artists = Artist.objects.all()
     title = 'Liste des artistes'
@@ -89,5 +90,28 @@ def delete(request, artist_id):
     messages.error(request, "Échec de la suppression de l'artiste !")
 
     return render(request, 'artist/show.html', {
+        'artist' : artist,
+    })
+
+@login_required
+def edit(request, artist_id):
+    # fetch the object related to passed id
+    artist = Artist.objects.get(id=artist_id)
+
+    # pass the object as instance in form
+    form = ArtistForm(request.POST or None, instance = artist)
+
+    if request.method == 'POST':    #TODO http_override doesn't work
+        # save the data from the form and
+        # redirect to detail_view
+        if form.is_valid():
+            form.save()
+
+            return render(request, "artist/show.html", {
+                'artist' : artist,
+            })
+
+    return render(request, 'artist/edit.html', {
+        'form' : form,
         'artist' : artist,
     })
