@@ -3,7 +3,7 @@ from django.http import Http404
 
 from catalogue.models import Artist
 from catalogue.forms import ArtistForm
-
+from django.conf import settings
 def index(request):
     artists = Artist.objects.all()
     title = 'Liste des artistes'
@@ -27,6 +27,9 @@ def show(request, artist_id):
     })
 
 def create(request):
+    if not request.user.is_authenticated or not request.user.has_perm('add_artist'):
+        return redirect(f"{settings.LOGIN_URL}?next={request.path}")
+
     form = ArtistForm(request.POST or None)
 
     if request.method == 'POST':
